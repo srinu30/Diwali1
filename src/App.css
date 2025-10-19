@@ -1,38 +1,500 @@
 .App {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+  color: white;
   min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.content {
+  padding: 40px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.lights-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.light {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: yellow;
+  border-radius: 50%;
+  animation: flicker 2s infinite alternate;
+  opacity: 0.8;
+  top: calc(100% * var(--y));
+  left: calc(100% * var(--x));
+}
+
+.light:nth-child(odd) {
+  background: orange;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+.navbar {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background: darkorange;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.logo {
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.nav-links a, .logout-btn {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+.logout-btn {
+  background: crimson;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.login-container {
+  margin-top: 100px;
+}
+
+.login-container input {
+  padding: 10px;
+  width: 200px;
+  margin: 10px;
+}
+
+.login-container button {
+  padding: 10px 20px;
+  background: orange;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+}
+
+.footer {
+  background: #222;
+  color: white;
+  padding: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.fireworks-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.firework {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 80px;
+  background: linear-gradient(to top, transparent, gold);
+  animation: launch 0.7s ease-out forwards, explode 1s 0.7s ease-out forwards;
+}
+
+.firework:nth-child(1) {
+  left: 20%;
+  animation-delay: 0s;
+}
+.firework:nth-child(2) {
+  left: 40%;
+  animation-delay: 0.3s;
+}
+.firework:nth-child(3) {
+  left: 60%;
+  animation-delay: 0.6s;
+}
+.firework:nth-child(4) {
+  left: 80%;
+  animation-delay: 0.9s;
+}
+.firework:nth-child(5) {
+  left: 50%;
+  animation-delay: 1.2s;
+}
+
+@keyframes launch {
+  0% {
+    bottom: 0;
+    opacity: 1;
+    transform: scaleY(1);
   }
-  to {
-    transform: rotate(360deg);
+  80% {
+    opacity: 1;
   }
+  100% {
+    bottom: 60%;
+    opacity: 0;
+  }
+}
+
+@keyframes explode {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+.firework::before,
+.firework::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  top: -100px;
+  left: -48px;
+  background: radial-gradient(circle, yellow, transparent 60%);
+  opacity: 0;
+  animation: burst 1s 0.8s ease-out forwards;
+}
+
+.firework::after {
+  background: radial-gradient(circle, red, transparent 60%);
+  animation-delay: 1s;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+.page {
+  position: relative;
+  z-index: 3;
+}
+
+.celebrate-btn {
+  background: orange;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 18px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.celebrate-btn:hover {
+  background: gold;
+  transform: scale(1.1);
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  max-width: 800px;
+  margin: auto;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 165, 0, 0.6);
+}
+
+.page h1 {
+  font-size: 2rem;
+  color: gold;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px orange, 0 0 20px yellow;
+}
+
+.page p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #fff9d6;
+  margin-bottom: 15px;
+}
+
+/* Events Page Styles */
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255, 140, 0, 0.2);
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.event-item:hover {
+  transform: scale(1.03);
+  background: rgba(255, 165, 0, 0.4);
+}
+
+.event-time {
+  color: black;
+}
+
+/* Contact Form Styles */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 80%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.contact-form textarea {
+  height: 100px;
+  resize: none;
+}
+
+.contact-form button {
+  background: orange;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: gold;
+  transform: scale(1.1);
+}
+
+.thank-you {
+  font-size: 1.2rem;
+  color: lightgreen;
+  margin-top: 30px;
+  font-weight: bold;
+}
+
+/* Page Styling */
+.page {
+  text-align: center;
+  color: #000; /* black text */
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #fff; /* white background for better contrast */
+  position: relative;
+}
+
+/* Headings and text */
+.page h1 {
+  font-size: 2.2rem;
+  color: #000; /* black heading */
+  text-shadow: none; /* remove glow */
+}
+
+.page p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #000; /* black paragraph text */
+}
+
+/* Action Section */
+.action-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+/* Celebrate Button */
+.celebrate-btn {
+  background: #ffcc33;
+  border: none;
+  color: #000; /* black button text */
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.celebrate-btn:hover {
+  transform: scale(1.1);
+  background: #ffb700;
+}
+
+/* Countdown Box */
+.countdown {
+  background: rgba(0, 0, 0, 0.05);
+  border: 2px solid #000; /* black border */
+  border-radius: 15px;
+  padding: 15px 25px;
+  color: #000; /* black countdown text */
+  text-align: center;
+}
+
+.countdown h3 {
+  margin-bottom: 8px;
+  color: #000; /* black heading */
+}
+
+.countdown p {
+  font-weight: bold;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  color: #000; /* black countdown numbers */
+}
+
+/* Fireworks Animation */
+.fireworks-container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  margin-top: 30px;
+  overflow: visible;
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold; /* keep fireworks colored */
+  border-radius: 50%;
+  box-shadow: 0 0 15px gold;
+  animation: explode 1s ease-out infinite;
+}
+
+.firework:nth-child(1) { left: 20%; animation-delay: 0s; }
+.firework:nth-child(2) { left: 40%; animation-delay: 0.2s; }
+.firework:nth-child(3) { left: 60%; animation-delay: 0.4s; }
+.firework:nth-child(4) { left: 80%; animation-delay: 0.6s; }
+.firework:nth-child(5) { left: 50%; animation-delay: 0.8s; }
+
+@keyframes explode {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-100px) scale(1.5); opacity: 0.9; }
+  100% { transform: translateY(-150px) scale(0); opacity: 0; }
+}
+
+/* Diwali Image Styling */
+.diwali-image-container {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.diwali-image {
+  width: 60%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px gold, 0 0 50px orange;
+  animation: fadeInGlow 2s ease-in-out;
+}
+
+/* Glow + Fade-in Animation */
+@keyframes fadeInGlow {
+  0% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 0.7; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.events-page {
+  text-align: center;
+  padding: 40px 20px;
+  background: #fff; /* white background */
+  color: #000; /* default black text */
+  min-height: 100vh;
+}
+
+.events-page h1 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #000; /* black heading */
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  background: #ffe8c2; /* light background for event card */
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  color: #000; /* black text for all events */
+}
+
+.event-time {
+  font-weight: bold;
+}
+
+.event-name {
+  text-align: right;
 }
